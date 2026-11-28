@@ -24,8 +24,5 @@ dnf5 -y copr disable duxlabs/dux-repo
 # cava (audio visualizer)
 dnf5 install -y alsa-lib-devel fftw3-devel pulseaudio-libs-devel libtool iniparser-devel pkgconf
 
-flatpak install --system --assumeyes flathub com.ranfdev.DistroShelf
-flatpak install --system --assumeyes flathub io.github.kolunmi.Bazaar
-
 systemctl --global add-wants niri.service dms
 systemctl --global enable dsearch

@@ -12,16 +12,13 @@ cp -avf "/ctx/system_files"/. /
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
-# this installs a package from fedora repos
-dnf5 install -y tmux
-
-# Use a COPR Example:
-#
-# dnf5 -y copr enable ublue-os/staging
-# dnf5 -y install package
+dnf5 -y copr enable duxlabs/dms
+dnf5 install -y niri dms quickshell
 # Disable COPRs so they don't end up enabled on the final image:
-# dnf5 -y copr disable ublue-os/staging
+dnf5 -y copr disable duxlabs/dms
 
-#### Example for enabling a System Unit File
+# cava (audio visualizer)
+dnf5 install -y alsa-lib-devel fftw3-devel pulseaudio-libs-devel libtool iniparser-devel pkgconf
 
-systemctl enable podman.socket
+systemctl --global add-wants niri.service dms
+

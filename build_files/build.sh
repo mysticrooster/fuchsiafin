@@ -17,8 +17,15 @@ dnf5 install -y niri dms quickshell
 # Disable COPRs so they don't end up enabled on the final image:
 dnf5 -y copr disable duxlabs/dms
 
+dnf5 -y copr enable duxlabs/dux-repo
+dnf5 -y install dux-greeter dux-search dux-files
+dnf5 -y copr disable duxlabs/dux-repo
+
 # cava (audio visualizer)
 dnf5 install -y alsa-lib-devel fftw3-devel pulseaudio-libs-devel libtool iniparser-devel pkgconf
 
-systemctl --global add-wants niri.service dms
+flatpak install --system --assumeyes flathub com.ranfdev.DistroShelf
+flatpak install --system --assumeyes flathub io.github.kolunmi.Bazaar
 
+systemctl --global add-wants niri.service dms
+systemctl --global enable dsearch
